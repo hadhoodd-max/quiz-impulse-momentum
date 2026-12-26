@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار إلكتروني — الدفع وكمية التحرك | إعداد الأستاذة / هدى عطا</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --accent: #e67e22;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .container { max-width: 860px; margin: 24px auto; padding: 0 16px 48px; }
+    .header-card {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      border-radius: 16px;
+      padding: 28px 24px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .credit {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; }
+    input[type="text"] {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.98rem;
+    }
+    .q-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      margin-left: 8px;
+    }
+    .q-title { font-weight: 700; font-size: 1.05rem; margin-bottom: 12px; }
+    .options { display: grid; gap: 10px; }
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .result-box { display: none; margin-top: 20px; }
+    .score-banner {
+      padding: 20px;
+      border-radius: 14px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      text-align: center;
+    }
+    .feedback { margin-top: 10px; padding: 10px 14px; border-radius: 9px; font-size: 0.93rem; display: none; }
+    .feedback.ok { background: var(--success-bg); color: var(--success); display: block; }
+    .feedback.bad { background: var(--danger-bg); color: var(--danger); display: block; }
+    .status-msg { margin-top: 12px; font-size: 0.95rem; text-align: center; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-card">
+      <div class="credit">إعداد الأستاذة / هدى عطا</div>
+      <h1>اختبار إلكتروني: الدفع وكمية التحرك</h1>
+      <p>أسئلة اختيار من متعدد — تصحيح فوري وإرسال تلقائي للنتيجة</p>
+    </div>
+
+    <form id="quizForm">
+      <div class="card">
+        <div class="grid-2">
+          <div>
+            <label for="studentName">اسم الطالب الثلاثي *</label>
+            <input type="text" id="studentName" required placeholder="اكتب اسمك الثلاثي" />
+          </div>
+          <div>
+            <label for="studentClass">الصف / المجموعة *</label>
+            <input type="text" id="studentClass" required placeholder="مثال: أولى ثانوي - مجموعة أ" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="q-title"><span class="q-num">1</span>يتحرك شخص (A) كتلته 40 kg بسرعة 0.3 m/s شرقًا، بينما يتحرك شخص (B) كتلته 60 kg بسرعة 0.2 m/s غربًا في نفس الخط المستقيم. أيهما يمتلك كمية تحرك أكبر في المقدار؟</div>
+        <div class="options">
+          <label class="option"><input type="radio" name="q1" value="أ" required /> (أ) الشخص (A)</label>
+          <label class="option"><input type="radio" name="q1" value="ب" /> (ب) الشخص (B)</label>
+          <label class="option"><input type="radio" name="q1" value="ج" /> (ج) متساويتان</label>
+          <label class="option"><input type="radio" name="q1" value="د" /> (د) لا يمكن تحديده دون اختيار اتجاه موجب</label>
+        </div>
+        <div class="feedback" id="fb-q1"></div>
+      </div>
+
+      <div class="card">
+        <div class="q-title"><span class="q-num">2</span>كرة كتلتها 0.10 kg تتحرك شرقًا بسرعة 6 m/s ثم ضُربت فتحركت شمالًا بالسرعة نفسها. ما مقدار الدفع واتجاهه؟</div>
+        <div class="options">
+          <label class="option"><input type="radio" name="q2" value="أ" required /> (أ) 0.6 N·s شمالًا</label>
+          <label class="option"><input type="radio" name="q2" value="ب" /> (ب) 0.6√2 N·s شمال غرب</label>
+          <label class="option"><input type="radio" name="q2" value="ج" /> (ج) 1.2 N·s شمال شرق</label>
+          <label class="option"><input type="radio" name="q2" value="د" /> (د) 2.1√2 N·s جنوب غرب</label>
+        </div>
+        <div class="feedback" id="fb-q2"></div>
+      </div>
+
+      <div class="card">
+        <div class="q-title"><span class="q-num">3</span>يضرب لاعب تنس الكرة بمضرب فتؤثر القوة المتوسطة للمضرب على الكرة لمدة 4×10⁻³ s، بالقدر اللازم لإكسابها من السكون سرعة 50 m/s في اتجاه الضربة. إذا كانت كتلة الكرة 0.060 kg فما مقدار الدفع الذي تلقته؟</div>
+        <div class="options">
+          <label class="option"><input type="radio" name="q3" value="أ" required /> (أ) 3.0 N·s</label>
+          <label class="option"><input type="radio" name="q3" value="ب" /> (ب) 5.0 N·s</label>
+          <label class="option"><input type="radio" name="q3" value="ج" /> (ج) 7.5 N·s</label>
+          <label class="option"><input type="radio" name="q3" value="د" /> (د) 15 N·s</label>
+        </div>
+        <div class="feedback" id="fb-q3"></div>
+      </div>
+
+      <div class="card">
+        <div class="q-title"><span class="q-num">4</span>عند ثبات التغير في كمية التحرك، إذا تضاعف زمن التصادم فإن القوة المتوسطة:</div>
+        <div class="options">
+          <label class="option"><input type="radio" name="q4" value="أ" required /> (أ) تتضاعف</label>
+          <label class="option"><input type="radio" name="q4" value="ب" /> (ب) تقل إلى النصف</label>
+          <label class="option"><input type="radio" name="q4" value="ج" /> (ج) لا تتغير</label>
+          <label class="option"><input type="radio" name="q4" value="د" /> (د) تزداد أربعة أمثال</label>
+        </div>
+        <div class="feedback" id="fb-q4"></div>
+      </div>
+
+      <button type="submit" class="btn-submit" id="submitBtn">إرسال الاختبار وعرض النتيجة</button>
+      <div class="status-msg" id="statusMsg"></div>
+    </form>
+
+    <div class="result-box card" id="resultBox">
+      <div class="score-banner">
+        <h2 id="scoreText"></h2>
+        <p id="summaryText"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyF1bil0JHmKTr2KwmTx5bJGj1ryHwCWvPnoeEi1KD5qCE4V3F99n79s5LqO840NFxA/exec";
+
+    const answerKey = {
+      q1: { ans: "ج", exp: "p_A = 40 × 0.3 = 12 kg·m/s و p_B = 60 × 0.2 = 12 kg·m/s، إذن المقداران متساويان." },
+      q2: { ans: "ب", exp: "Δp = m√(v₁² + v₂²) = 0.10 × 6√2 = 0.6√2 N·s وفي اتجاه الشمال الغربي (135°)." },
+      q3: { ans: "أ", exp: "J = Δp = m(v_f - v_i) = 0.060 × (50 - 0) = 3.0 N·s." },
+      q4: { ans: "ب", exp: "بما أن F_avg = Δp / Δt، فعند ثبات Δp ومضاعفة Δt تقل القوة المتوسطة إلى النصف." }
+    };
+
+    document.getElementById("quizForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const studentName = document.getElementById("studentName").value.trim();
+      const studentClass = document.getElementById("studentClass").value.trim();
+      const submitBtn = document.getElementById("submitBtn");
+      const statusMsg = document.getElementById("statusMsg");
+
+      let score = 0;
+      const total = Object.keys(answerKey).length;
+      const answers = {};
+
+      for (const [q, info] of Object.entries(answerKey)) {
+        const selected = document.querySelector(`input[name="${q}"]:checked`);
+        const val = selected ? selected.value : "";
+        answers[q] = val;
+        const fb = document.getElementById(`fb-${q}`);
+        if (val === info.ans) {
+          score++;
+          fb.className = "feedback ok";
+          fb.textContent = `إجابة صحيحة — ${info.exp}`;
+        } else {
+          fb.className = "feedback bad";
+          fb.textContent = `إجابة غير صحيحة (الصحيح: ${info.ans}) — ${info.exp}`;
+        }
+      }
+
+      const payload = {
+        timestamp: new Date().toISOString(),
+        examTitle: "الدفع وكمية التحرك — إعداد الأستاذة / هدى عطا",
+        studentName,
+        studentClass,
+        score,
+        total,
+        answers
+      };
+
+      document.getElementById("scoreText").textContent = `درجتك: ${score} من ${total}`;
+      document.getElementById("summaryText").textContent = `الطالب: ${studentName} | الصف/المجموعة: ${studentClass}`;
+      document.getElementById("resultBox").style.display = "block";
+
+      submitBtn.disabled = true;
+      statusMsg.textContent = "جاري إرسال النتيجة إلى Google Sheets والبريد الإلكتروني...";
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        statusMsg.textContent = "تم إرسال النتيجة بنجاح.";
+      } catch (err) {
+        statusMsg.textContent = "تعذر الإرسال التلقائي، تأكد من إعدادات النشر (Anyone).";
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
+```[cite: 11, 25]
+
+لو تحبي أجهّز لكِ كمان نسخة نصية جاهزة للطباعة من الأسئلة المقالية والإجابات هنا بدل ملف الـ PDF، قولي لي وهرتبها ليكي.
